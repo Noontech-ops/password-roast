@@ -1,0 +1,479 @@
+:root {
+  --bg: #0f0f0f;
+  --bg-surface: #1a1a1a;
+  --bg-card: #222222;
+  --bg-input: #2a2a2a;
+  --text-primary: #f0f0f0;
+  --text-secondary: #999999;
+  --text-muted: #666666;
+  --border: #333333;
+  --border-focus: #ff6b35;
+  --accent: #ff6b35;
+  --accent-glow: rgba(255, 107, 53, 0.3);
+  --positive: #4ecdc4;
+  --danger: #ff4444;
+  --warning: #ffcc00;
+  --roast-bg: rgba(255, 107, 53, 0.08);
+  --banner-bg: rgba(78, 205, 196, 0.1);
+  --banner-border: rgba(78, 205, 196, 0.3);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f5f5f5;
+    --bg-surface: #ffffff;
+    --bg-card: #ffffff;
+    --bg-input: #f0f0f0;
+    --text-primary: #1a1a1a;
+    --text-secondary: #555555;
+    --text-muted: #888888;
+    --border: #dddddd;
+    --border-focus: #e05520;
+    --accent: #e05520;
+    --accent-glow: rgba(224, 85, 32, 0.2);
+    --positive: #2a9d8f;
+    --danger: #cc3333;
+    --warning: #cc9900;
+    --roast-bg: rgba(224, 85, 32, 0.06);
+    --banner-bg: rgba(42, 157, 143, 0.08);
+    --banner-border: rgba(42, 157, 143, 0.3);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f0f0f;
+  --bg-surface: #1a1a1a;
+  --bg-card: #222222;
+  --bg-input: #2a2a2a;
+  --text-primary: #f0f0f0;
+  --text-secondary: #999999;
+  --text-muted: #666666;
+  --border: #333333;
+  --border-focus: #ff6b35;
+  --accent: #ff6b35;
+  --accent-glow: rgba(255, 107, 53, 0.3);
+  --positive: #4ecdc4;
+  --danger: #ff4444;
+  --warning: #ffcc00;
+  --roast-bg: rgba(255, 107, 53, 0.08);
+  --banner-bg: rgba(78, 205, 196, 0.1);
+  --banner-border: rgba(78, 205, 196, 0.3);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 16px 80px;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+header h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+header h1 .fire { color: var(--accent); }
+
+header .tagline {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+/* Security banner */
+.security-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--banner-bg);
+  border: 1px solid var(--banner-border);
+  border-radius: 8px;
+  margin-bottom: 28px;
+  font-size: 0.85rem;
+  color: var(--positive);
+}
+
+.security-banner .lock-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* Input area */
+.input-area {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.password-field {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.password-field input {
+  width: 100%;
+  padding: 16px 52px 16px 16px;
+  background: var(--bg-input);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.password-field input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.password-field input::placeholder {
+  color: var(--text-muted);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.toggle-visibility {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1.3rem;
+  padding: 4px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.toggle-visibility:hover { color: var(--text-primary); }
+
+.char-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Examples */
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.examples span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  align-self: center;
+}
+
+.example-btn {
+  padding: 6px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.example-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--roast-bg);
+}
+
+/* Results area */
+.results {
+  display: none;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.results.visible { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Strength meter — the roast-o-meter */
+.strength-meter {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.meter-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.meter-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.meter-icon { font-size: 2.4rem; }
+
+.meter-name {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  transition: color 0.3s;
+}
+
+.meter-bar-container {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-input);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.meter-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s;
+  width: 0%;
+}
+
+.meter-score {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Crack times */
+.crack-times {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.crack-times h3 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.crack-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.crack-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.crack-scenario {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.crack-time {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.crack-time.yikes { color: var(--danger); }
+.crack-time.bad { color: var(--danger); }
+.crack-time.meh { color: var(--warning); }
+.crack-time.okay { color: var(--warning); }
+.crack-time.good { color: var(--positive); }
+.crack-time.great { color: var(--positive); }
+.crack-time.fortress { color: var(--positive); }
+
+/* Roast cards */
+.roasts-section {
+  margin-bottom: 20px;
+}
+
+.roasts-section h3 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.roast-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 10px;
+  animation: slideIn 0.3s ease-out;
+  animation-fill-mode: backwards;
+}
+
+.roast-card.positive {
+  border-left-color: var(--positive);
+}
+
+.roast-card .roast-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.roast-card .roast-detail {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.roast-card .roast-severity {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+/* Psychology profile */
+.psychology {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.psychology h3 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.psych-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.psych-emoji { font-size: 2rem; }
+
+.psych-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.psych-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.psych-advice {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* Stats row */
+.stats-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  flex: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+footer a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: color 0.2s;
+}
+
+footer a:hover { color: var(--accent); }
+
+@media (max-width: 600px) {
+  .container { padding: 24px 16px 60px; }
+  header h1 { font-size: 1.8rem; }
+  .crack-grid { grid-template-columns: 1fr; }
+  .stats-row { flex-direction: column; }
+  .meter-name { font-size: 1.4rem; }
+  .meter-icon { font-size: 2rem; }
+}

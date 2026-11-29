@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Roast</title>
+  <meta name="description" content="Type a password, get roasted. Pattern detection, crack time estimates, and a psychological profile of your password choices. 100% client-side — your password never leaves your browser.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Password <span class="fire">Roast</span></h1>
+      <p class="tagline">Type a password. Get roasted for it.</p>
+    </header>
+
+    <div class="security-banner">
+      <span class="lock-icon">🔒</span>
+      <span>Your password never leaves this browser. Zero network requests. No tracking. No analytics. Everything runs locally in your browser.</span>
+    </div>
+
+    <div class="input-area">
+      <div class="password-field">
+        <input type="password" id="password-input" placeholder="Type a password to roast..." autocomplete="off" spellcheck="false" aria-label="Password to analyze">
+        <button id="toggle-visibility" class="toggle-visibility" aria-label="Show password">👁️</button>
+      </div>
+      <div id="char-count" class="char-count"></div>
+      <div class="examples">
+        <span>Try:</span>
+        <button class="example-btn" data-password="password123">password123</button>
+        <button class="example-btn" data-password="Fluffy2019!">Fluffy2019!</button>
+        <button class="example-btn" data-password="qwerty">qwerty</button>
+        <button class="example-btn" data-password="Tr0ub4dor&3">Tr0ub4dor&3</button>
+      </div>
+    </div>
+
+    <div id="results" class="results"></div>
+
+    <footer>
+      <a href="https://github.com/Noontech-ops/password-roast">GitHub</a>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
