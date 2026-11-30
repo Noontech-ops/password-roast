@@ -21,6 +21,10 @@ Zero network requests. No analytics. No tracking. No external scripts. Everythin
 
 Static HTML/CSS/JS. No build step. No dependencies. Dark-mode-first with light mode support.
 
+## Live
+
+[Try it here](https://noontech-ops.github.io/password-roast/)
+
 ## License
 
 MIT
